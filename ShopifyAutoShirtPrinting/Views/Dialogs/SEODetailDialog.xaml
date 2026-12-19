@@ -13,19 +13,19 @@
             <RowDefinition Height="Auto"/>
         </Grid.RowDefinitions>
 
-        <Border Grid.Row="0" Background="#F3F3F3" Padding="10" CornerRadius="4" Margin="0,0,0,15">
+        <Border Grid.Row="0" Background="{DynamicResource App.Brushes.SurfaceAlt}" BorderBrush="{DynamicResource App.Brushes.Border}" BorderThickness="1" Padding="14" CornerRadius="8" Margin="0,0,0,15">
             <Grid>
                 <Grid.ColumnDefinitions>
                     <ColumnDefinition Width="*"/>
                     <ColumnDefinition Width="Auto"/>
                 </Grid.ColumnDefinitions>
                 <StackPanel>
-                    <TextBlock Text="{Binding Handle}" FontSize="18" FontWeight="Bold" Foreground="#333"/>
+                    <TextBlock Text="{Binding Handle}" FontSize="18" FontWeight="Bold" Foreground="#1E293B"/>
                     <TextBlock Text="{Binding PageType}" FontSize="12" Foreground="#666" Margin="0,2,0,0"/>
                 </StackPanel>
                 <StackPanel Grid.Column="1" HorizontalAlignment="Right" VerticalAlignment="Center">
                     <TextBlock Text="{Binding Grade, StringFormat='Grade: {0}'}" FontSize="16" FontWeight="SemiBold" HorizontalAlignment="Right"/>
-                    <TextBlock Text="{Binding Score, StringFormat='Score: {0:F1}'}" FontSize="12" Foreground="#555" HorizontalAlignment="Right"/>
+                    <TextBlock Text="{Binding Score, StringFormat='Score: {0:F1}'}" FontSize="12" Foreground="{DynamicResource App.Brushes.Muted}" HorizontalAlignment="Right"/>
                 </StackPanel>
             </Grid>
         </Border>

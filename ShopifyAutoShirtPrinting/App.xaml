@@ -10,14 +10,85 @@
                 <ResourceDictionary Source="pack://application:,,,/MahApps.Metro;component/Styles/Controls.xaml" />
                 <ResourceDictionary Source="pack://application:,,,/MahApps.Metro;component/Styles/Fonts.xaml" />
                 <!-- Theme setting -->
-                <ResourceDictionary Source="pack://application:,,,/MahApps.Metro;component/Styles/Themes/Light.Orange.xaml" />
+                <ResourceDictionary Source="pack://application:,,,/MahApps.Metro;component/Styles/Themes/Light.Blue.xaml" />
             </ResourceDictionary.MergedDictionaries>
+
+            <!-- Modern application palette -->
+            <SolidColorBrush x:Key="App.Brushes.Primary" Color="#2563EB" />
+            <SolidColorBrush x:Key="App.Brushes.PrimaryDark" Color="#1D4ED8" />
+            <SolidColorBrush x:Key="App.Brushes.Surface" Color="#FFFFFF" />
+            <SolidColorBrush x:Key="App.Brushes.SurfaceAlt" Color="#F8FAFC" />
+            <SolidColorBrush x:Key="App.Brushes.Canvas" Color="#F1F5F9" />
+            <SolidColorBrush x:Key="App.Brushes.Border" Color="#DCE4EF" />
+            <SolidColorBrush x:Key="App.Brushes.Muted" Color="#64748B" />
 
             <!-- Application Message Colors -->
             <SolidColorBrush x:Key="Message.InfoBrush" Color="{DynamicResource MahApps.Colors.Accent}" />
-            <SolidColorBrush x:Key="Message.WarningBrush" Color="#E6A700" />
-            <SolidColorBrush x:Key="Message.ErrorBrush" Color="#D32F2F" />
-            <SolidColorBrush x:Key="Message.SuccessBrush" Color="#388E3C" />
+            <SolidColorBrush x:Key="Message.WarningBrush" Color="#D97706" />
+            <SolidColorBrush x:Key="Message.ErrorBrush" Color="#DC2626" />
+            <SolidColorBrush x:Key="Message.SuccessBrush" Color="#16A34A" />
+
+            <Style TargetType="TextBlock">
+                <Setter Property="FontFamily" Value="Segoe UI" />
+                <Setter Property="TextOptions.TextFormattingMode" Value="Display" />
+                <Setter Property="TextOptions.TextRenderingMode" Value="Auto" />
+            </Style>
+
+            <Style TargetType="Label" BasedOn="{StaticResource MahApps.Styles.Label}">
+                <Setter Property="Foreground" Value="#334155" />
+                <Setter Property="FontWeight" Value="SemiBold" />
+                <Setter Property="VerticalAlignment" Value="Center" />
+            </Style>
+
+            <Style TargetType="TextBox" BasedOn="{StaticResource MahApps.Styles.TextBox}">
+                <Setter Property="MinHeight" Value="36" />
+                <Setter Property="Padding" Value="9,7" />
+                <Setter Property="BorderBrush" Value="{DynamicResource App.Brushes.Border}" />
+                <Setter Property="Background" Value="{DynamicResource App.Brushes.Surface}" />
+            </Style>
+
+            <Style TargetType="ComboBox" BasedOn="{StaticResource MahApps.Styles.ComboBox}">
+                <Setter Property="MinHeight" Value="36" />
+                <Setter Property="Padding" Value="9,7" />
+                <Setter Property="BorderBrush" Value="{DynamicResource App.Brushes.Border}" />
+            </Style>
+
+            <Style TargetType="Button" BasedOn="{StaticResource MahApps.Styles.Button.Square}">
+                <Setter Property="MinHeight" Value="36" />
+                <Setter Property="Padding" Value="12,7" />
+                <Setter Property="BorderBrush" Value="{DynamicResource App.Brushes.Border}" />
+            </Style>
+
+            <Style TargetType="DataGrid" BasedOn="{StaticResource MahApps.Styles.DataGrid}">
+                <Setter Property="RowHeight" Value="42" />
+                <Setter Property="Background" Value="{DynamicResource App.Brushes.Surface}" />
+                <Setter Property="BorderBrush" Value="{DynamicResource App.Brushes.Border}" />
+                <Setter Property="BorderThickness" Value="1" />
+                <Setter Property="GridLinesVisibility" Value="Horizontal" />
+                <Setter Property="HorizontalGridLinesBrush" Value="#EDF2F7" />
+                <Setter Property="AlternatingRowBackground" Value="#F8FAFC" />
+            </Style>
+
+            <Style TargetType="DataGridColumnHeader" BasedOn="{StaticResource MahApps.Styles.DataGridColumnHeader}">
+                <Setter Property="FontWeight" Value="SemiBold" />
+                <Setter Property="Foreground" Value="#475569" />
+                <Setter Property="Background" Value="#F8FAFC" />
+                <Setter Property="MinHeight" Value="42" />
+                <Setter Property="Padding" Value="10,8" />
+            </Style>
+
+            <Style x:Key="App.Styles.Card" TargetType="Border">
+                <Setter Property="Background" Value="{DynamicResource App.Brushes.Surface}" />
+                <Setter Property="BorderBrush" Value="{DynamicResource App.Brushes.Border}" />
+                <Setter Property="BorderThickness" Value="1" />
+                <Setter Property="CornerRadius" Value="10" />
+                <Setter Property="Padding" Value="16" />
+                <Setter Property="Effect">
+                    <Setter.Value>
+                        <DropShadowEffect BlurRadius="18" ShadowDepth="2" Direction="270" Opacity="0.08" Color="#0F172A" />
+                    </Setter.Value>
+                </Setter>
+            </Style>
         </ResourceDictionary>
     </Application.Resources>
 </dryIoc:PrismApplication>

@@ -31,15 +31,16 @@
         <TextBlock Grid.Row="1"
                    Text="Are you sure you want to update the tags of the following items?"
                    FontSize="14"
-                   Foreground="#666"
+                   Foreground="{DynamicResource App.Brushes.Muted}"
                    TextWrapping="Wrap"
                    Margin="0,0,0,15"/>
 
         <!-- Items List -->
         <Border Grid.Row="2"
                 BorderThickness="1"
-                BorderBrush="#DDD"
-                CornerRadius="6"
+                BorderBrush="{DynamicResource App.Brushes.Border}"
+                Background="{DynamicResource App.Brushes.SurfaceAlt}"
+                CornerRadius="8"
                 Padding="10">
 
             <ScrollViewer VerticalScrollBarVisibility="Auto">
@@ -48,8 +49,10 @@
                         <DataTemplate>
                             <Border Padding="6"
                                     Margin="0,0,0,6"
-                                    Background="#F7F7F7"
-                                    CornerRadius="4">
+                                    Background="{DynamicResource App.Brushes.Surface}"
+                                    BorderBrush="{DynamicResource App.Brushes.Border}"
+                                    BorderThickness="1"
+                                    CornerRadius="6">
                                 <TextBlock Text="{Binding Name}"
                                            FontSize="13"/>
                             </Border>
