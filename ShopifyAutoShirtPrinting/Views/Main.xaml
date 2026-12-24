@@ -14,7 +14,7 @@
                   TitleCharacterCasing="Normal"
                   Title="{Binding Title}"
                   BorderThickness="1"
-                  GlowBrush="{DynamicResource MahApps.Brushes.Accent}"
+                  GlowColor="{DynamicResource MahApps.Colors.Accent}"
                   Height="800"
                   Width="800">
     <controls:MetroWindow.Resources>

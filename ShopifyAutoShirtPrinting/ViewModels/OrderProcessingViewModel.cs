@@ -3,7 +3,6 @@
 using AutoMapper;
 using Common.Api;
 using Common.Models;
-using ControlzEx.Standard;
 using MahApps.Metro.Controls.Dialogs;
 using Microsoft.WindowsAPICodePack.Dialogs;
 using NLog;
@@ -294,7 +293,12 @@ public class OrderProcessingViewModel : PageBase, INavigationAware
 
     private async void RefreshData()
     {
-        await Task.Run(FetchActiveLineItemsAsync);
+        await RefreshDataAsync();
+    }
+
+    private async Task RefreshDataAsync()
+    {
+        await FetchActiveLineItemsAsync();
         await ClearUIItemInfo();
     }
 
@@ -739,16 +743,11 @@ public class OrderProcessingViewModel : PageBase, INavigationAware
         {
             if (LastTagFilter == OrderStatus.Archived)
             {
-                await Task.Run(FetchActiveLineItemsAsync);
+                await FetchActiveLineItemsAsync();
             }
 
-            await _dispatcher.InvokeAsync(() =>
-            {
-                SelectedTagFilter = null;
-            });
-
-
-            await Task.Run(HandleSearchAsync);
+            SelectedTagFilter = null;
+            await HandleSearchAsync();
 
         }
         catch (Exception e)
@@ -1559,7 +1558,7 @@ public class OrderProcessingViewModel : PageBase, INavigationAware
         {
             var orderIds = _lineItems.Where(i => i.IsSelected).Select(l => l.Id).ToHashSet();
             await _apiClient.MoveOrdersToStoreAsync(selectedStore.Id, orderIds);
-            await Task.Run(RefreshData);
+            await RefreshDataAsync();
         }
     }
 
@@ -1569,7 +1568,7 @@ public class OrderProcessingViewModel : PageBase, INavigationAware
 
         AddRemoveDataGridColumns();
 
-        Task.Run(FetchActiveLineItemsAsync);
+        _ = FetchActiveLineItemsAsync();
     }
 
     private void AddRemoveDataGridColumns()

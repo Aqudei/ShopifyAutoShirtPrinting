@@ -77,7 +77,7 @@
                     <Style.Triggers>
                         <!-- Alternating row color -->
                         <Trigger Property="ItemsControl.AlternationIndex" Value="1">
-                            <Setter Property="Background" Value="{DynamicResource MahApps.Brushes.Accent3}"/>
+                            <Setter Property="Background" Value="{DynamicResource MahApps.Brushes.Accent4}"/>
                         </Trigger>
 
                         <!-- Hover -->

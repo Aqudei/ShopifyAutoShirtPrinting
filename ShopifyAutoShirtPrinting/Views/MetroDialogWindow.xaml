@@ -16,7 +16,7 @@
         ShowInTaskbar="False"
         WindowStyle="None"
         AllowsTransparency="True"
-        GlowBrush="{DynamicResource AccentColorBrush}"
+        GlowColor="{DynamicResource MahApps.Colors.Accent2}"
         BorderThickness="1">
     
     <!--<mah:MetroWindow.Resources>
